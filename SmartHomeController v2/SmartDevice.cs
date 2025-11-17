@@ -41,6 +41,22 @@ namespace SmartHomeController
 
         }
 
-       
+        public void TurnOn()
+        {
+            this.Status = true;
+            Console.WriteLine($"{DeviceName} with device ID {DeviceID} is now on");
+        }
+
+        public void TurnOff()
+        {
+            this.Status = false;
+            Console.WriteLine($"{DeviceName} with device ID {DeviceID} is now off");
+        }
+
+        public virtual void GetStatus()
+        {
+            string state = Status ? "On" : "Off";
+            Console.WriteLine($"{DeviceName} with device ID {DeviceID} is currently {state}");
+        }
     }
 }
